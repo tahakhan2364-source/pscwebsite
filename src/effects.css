@@ -1,0 +1,31 @@
+[data-reveal] { opacity: 0 !important; }
+
+.scroll-progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 40;
+  background: #e3b04b; transform-origin: left; scale: 0 1; pointer-events: none;
+}
+
+.site-header { transition: box-shadow 0.3s; }
+html[data-scrolled] .site-header { box-shadow: 0 8px 24px rgb(15 42 77 / 0.14); }
+
+.cursor-ring {
+  position: fixed; top: -16px; left: -16px; width: 32px; height: 32px; z-index: 50;
+  border: 2px solid #e3b04b; border-radius: 50%; pointer-events: none; opacity: 0;
+  transition: opacity 0.2s, scale 0.25s, background-color 0.25s;
+}
+.cursor-ring.on { opacity: 1; }
+.cursor-ring.big { scale: 1.6; background: rgb(227 176 75 / 0.18); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main img { transition: scale 0.6s cubic-bezier(.2,.8,.2,1), opacity 0.7s, filter 0.3s; }
+  main img.rounded-xl:hover { scale: 1.04; }
+  main .overflow-hidden:hover > img { scale: 1.08; }
+
+  main :is(a, button).rounded-lg { transition: translate 0.25s, box-shadow 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s; }
+  main :is(a, button).rounded-lg:hover { translate: 0 -3px; box-shadow: 0 8px 18px rgb(15 42 77 / 0.18); }
+}
+
+@media print {
+  [data-reveal] { opacity: 1 !important; }
+  .scroll-progress, .cursor-ring { display: none; }
+}
